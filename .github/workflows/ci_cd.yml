@@ -50,10 +50,10 @@ jobs:
             echo "${{ secrets.KEY }}" > key.pem
             chmod 400 key.pem    
         - name: copy jar to ec2
-          run: scp -o StrictHostKeyChecking=no -i key.pem *.jar ec2-user@"${{ secrets.ip }}":/home/ec2-user/calculator.jar
+          run: scp -o StrictHostKeyChecking=no -i key.pem *.jar ubuntu@"${{ secrets.ip }}":/home/ec2-user/calculator.jar
         - name: run jar on ec2
           run: |
-            ssh -o StrictHostKeyChecking=no -i key.pem ec2-user@"${{ secrets.ip }}" << 'EOF'
+            ssh -o StrictHostKeyChecking=no -i key.pem ubuntu@"${{ secrets.ip }}" << 'EOF'
                echo "ssh succesfull"
                cd /home/ec2-user
                echo "switched to home/ec2-user"
