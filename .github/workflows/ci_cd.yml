@@ -55,8 +55,8 @@ jobs:
           run: |
             ssh -o StrictHostKeyChecking=no -i key.pem ubuntu@"${{ secrets.ip }}" << 'EOF'
                echo "ssh succesfull"
-               cd /home/ec2-user
-               echo "switched to home/ec2-user"
+               cd /home/ubuntu
+               echo "switched to home/ubuntu"
                nohup java -jar calculator.jar --server.port=8081 > output.log 2>&1 &
                echo "jar is running"
             EOF
